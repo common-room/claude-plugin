@@ -8,7 +8,7 @@ This plugin connects Claude to Common Room's MCP server and equips it with ten s
 
 ## Contact Data and Opt-Out
 
-Contact data comes from the tools your workspace connects to Common Room (CRM, product, community, website) and from Common Room's enrichment and Prospector data. See the [Privacy Notice](https://www.commonroom.io/privacy-policy/).
+Contact data comes from the tools your workspace connects to Common Room (CRM, product, community, website) and from Common Room's enrichment and Prospector data. Common Room processes data from your connected tools on your company's behalf, under its agreement with your company. Enrichment and Prospector data comes from data providers and public sources. See the [Privacy Notice](https://www.commonroom.io/privacy-policy/).
 
 To remove your data, go to [app.commonroom.io/remove-my-info](https://app.commonroom.io/remove-my-info).
 
