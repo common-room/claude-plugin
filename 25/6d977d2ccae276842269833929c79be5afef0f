@@ -1,0 +1,23 @@
+.claude-plugin/plugin.json
+  s_ca91ef10a17f3d::t_856b862e5173a4 3
+README.md
+  s_ca91ef10a17f3d::t_4c62fc0f47b982 11
+skills/roi-attribution/SKILL.md
+  s_ca91ef10a17f3d::t_4cea9fdb16b1b8 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "256d977d2ccae276842269833929c79be5afef0f",
+  "prompts": {},
+  "sessions": {
+    "s_ca91ef10a17f3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e15d35a-2b30-41cd-b2d4-911fad5eb22d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kirill <kirill@commonroom.io>"
+    }
+  }
+}
