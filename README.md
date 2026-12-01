@@ -6,6 +6,12 @@ GTM workflows powered by Common Room — account research, contact research, cal
 
 This plugin connects Claude to Common Room's MCP server and equips it with ten skills covering the most common rep workflows. Every output is grounded in real Common Room signal data — 1st-party product signals, 2nd-party community signals, 3rd-party intent signals, and research from RoomieAI and Spark.
 
+## Contact Data and Opt-Out
+
+Contact data comes from the tools your workspace connects to Common Room (CRM, product, community, website) and from Common Room's enrichment and Prospector data. See the [Privacy Notice](https://www.commonroom.io/privacy-policy/).
+
+To remove your data, go to [app.commonroom.io/remove-my-info](https://app.commonroom.io/remove-my-info).
+
 ## Requirements
 
 - **Common Room MCP** (`mcp.commonroom.io/mcp`) must be connected and authenticated. This is the primary data source for all plugin functionality.
@@ -58,7 +64,7 @@ Two commands for complex workflows that benefit from explicit invocation:
 
 **Contact Actions** — Builds an audience from named contacts, a segment, a filter or a signal; adds exclusions; previews the count and a sample; enrolls them in a sequence or campaign, adds them to a call list, or exports them to the CRM with one approval; and reports results per contact, with fixes for failures.
 
-**Manager Report** — Team snapshot with coaching flags against the team median, 1:1 prep, which plays the team worked, and trends. Any list in the report can become a segment.
+**Manager Report** — Team snapshot with team totals and per-rep activity counts, 1:1 prep with coaching flags, which plays the team worked, and trends. It never scores or ranks reps. Any list in the report can become a segment.
 
 **ROI Attribution** — Agrees your definitions of pipeline, won and "touched" first, then counts Salesforce outcomes and attributes them to rep activity by account or contact, labels correlation honestly, and can save the attributed accounts as a segment.
 

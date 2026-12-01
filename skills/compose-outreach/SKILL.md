@@ -15,6 +15,8 @@ Retrieve the target company and/or contact from Common Room: recent product acti
 
 If the user named a person, research that contact. If only a company was given, pick the best contact by title, engagement and role.
 
+Contacts who have opted out are left out, so they can't be researched, drafted for or enrolled here.
+
 ### Step 2: Web Search for External Hooks (If CR Signals Are Thin)
 
 When Common Room returned strong signals, use them and skip web search. When they're thin, or the user asks for external hooks, search:

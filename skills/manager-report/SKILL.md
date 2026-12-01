@@ -1,11 +1,13 @@
 ---
 name: manager-report
-description: "Help a sales manager see how their team uses Common Room — a weekly or monthly team snapshot, 1:1 prep for one rep, coaching flags (inactive, researching but not sending, task backlog), which plays the team worked, and trends — and turn any list in the report into a segment. Also serves admins reporting across teams. Use for 'how's my team doing', rep activity, adoption, leaderboards and play activity. For pipeline, meetings or revenue tied to that activity, use roi-attribution."
+description: "Help a sales manager see how their team uses Common Room — a weekly or monthly team snapshot, 1:1 prep for one rep, coaching flags (inactive, researching but not sending, task backlog), which plays the team worked, and trends — and turn any list in the report into a segment. Also serves admins reporting across teams. Use for 'how's my team doing', rep activity, adoption and play activity. For pipeline, meetings or revenue tied to that activity, use roi-attribution."
 ---
 
 # Manager Report
 
 Answers come from `commonroom_query_analytics`, which totals on the server: one call returns a small table. Never page through action rows to count things yourself.
+
+Don't score, rank or compare named reps. Team totals are fine, and so are per-rep raw counts listed in alphabetical order, not sorted by a metric.
 
 ## 1. Find "my team" (once per conversation)
 
@@ -28,25 +30,25 @@ Pass `time.timeZone` (the user's zone). "This week" / "last month" → `start`/`
 3. Sequence sends per rep: `records` by `["rep"]`, `filters.repMetrics: ["recordsAddedToSep"]`, `sepDestinations` = the sequence destinations (see **Sends**). These are distinct contacts, so they're lower than an `actions` count.
 4. Open tasks: `tasksOpen` by `["rep"]`, `time.asOf` today and again a week ago, for the change.
 5. Calls 2–3 for the previous period, for the change column.
-Show one table: rep · researched · actioned · sent to sequence · tasks done · disqualified · open tasks (change) · change vs last period · last action. List reps with no activity for 90+ days below the table instead of in it, and leave them out of medians. Then the flags, then two or three sentences.
+Show one table, reps in alphabetical order: rep · researched · actioned · sent to sequence · tasks done · disqualified · open tasks (change) · change vs last period · last action. Then two or three sentences about the team.
 
-**Coaching flags** (name the rep and the number; compare to the team median, not the top rep):
+**Coaching flags** — 1:1 prep only (name the number; compare the rep only with their own earlier weeks, never with other reps or the team):
 - New or returning: no actions in the 8-week context before the last two weeks. The context can't tell a new rep from one back after a long gap, so say "new or returning"; don't flag them for low numbers.
 - Dormant: no action for 90+ days (`lastActionedAt`). May have left the team; suggest checking.
 - Active but not acting: page views in the window, 0 on every metric.
 - Big drop: under half their own average of the previous 4 weeks, not just under last week.
-- Researching but not sending: `contactsResearched` at or above the median and sequence sends under a quarter of the median.
+- Researching but not sending: sequence sends under a quarter of their own `contactsResearched`.
 - Disqualifying a lot: `tasksDisqualified` more than half of `tasksMarkedDone`.
-- Backlog growing: `tasksOpen` up week over week while tasks done are below the median. Open-task totals are often whole segments assigned automatically, so the change matters, not the size.
-- Outlier: a value over 10× the median usually means bulk or automated activity. Say "verify before reading as performance".
+- Backlog growing: `tasksOpen` up week over week while their tasks done fall. Open-task totals are often whole segments assigned automatically, so the change matters, not the size.
+- Outlier: a value over 10× the rep's own weekly average usually means bulk or automated activity. Say "verify before reading as performance".
 These are prompts for a conversation, not verdicts; say so once.
 
-**1:1 prep** — one rep (if asked for "whoever is most behind", exclude new or returning and dormant reps and say who you picked and why):
-1. Reuse their rows from the team snapshot if you have it; otherwise run snapshot steps 2–5 with `memberIds: [rep]`.
+**1:1 prep** — one rep:
+1. Reuse their rows from the team snapshot if you have it; otherwise run snapshot steps 1–5 with `memberIds: [rep]`.
 2. Trend: `records` by `["week","repMetric"]` with `repMetrics: ["contactsResearched","tasksMarkedDone"]` over the last 8 weeks, and sequence sends separately: `records` by `["week"]` with `repMetrics: ["recordsAddedToSep"]` and `sepDestinations` = the sequence destinations (see **Sends**). Fill missing weeks with 0 and list them oldest first.
 3. What they worked: `records` by `["segment"]` with `repMetrics: ["recordsActioned"]` over the last 4 weeks.
 4. Five recent actions (see **Drill-down**), with names and titles.
-Output: their numbers beside the team median, the trend in one line, top plays, the recent actions, and 2–3 talking points drawn from the numbers.
+Output: their numbers beside their previous period, the trend in one line, top plays, the recent actions, the coaching flags that apply, and 2–3 talking points drawn from the numbers.
 
 **Which plays my team worked**: `records` by `["segment"]` with `repMetrics: ["recordsActioned"]` (or sequence sends per **Sends**), sort desc, limit 10; then `records` by `["segment","rep"]` with `segmentIds` for the top 3. Null segment = work outside any play.
 
@@ -78,7 +80,7 @@ Only when asked, or five rows for 1:1 prep: `metrics: ["actions"]`, `groupBy: ["
 
 ## 6. Present
 
-- Lead with one sentence a manager can act on ("Two of your eight reps sent nothing to sequences last week."), then the table, then flags.
+- Lead with one sentence a manager can act on ("Two of your eight reps sent nothing to sequences last week."), then the table.
 - State the window, time zone and which teams are covered.
 - Say what a metric counts when it matters ("sends count attempts, successful or not").
 - Offer a chart for trends, as a chart or doc artifact if the client supports one.

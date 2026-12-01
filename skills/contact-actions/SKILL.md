@@ -41,6 +41,8 @@ Add these exclusions unless the seller says otherwise, and list the ones you add
 
 If an exclusion can't be expressed as a filter in this workspace, say so instead of skipping it silently.
 
+Contacts who have opted out are left out of every audience, so they won't appear in previews and can't be enrolled, added to a call list or exported.
+
 ## Step 3: Preview (Filter Runs)
 
 Run commonroom_list_objects with the final filter and `"recordCount"` in properties for the total. Show the count, a plain-language filter summary, the exclusions, and 5–10 sample rows with the signal that qualified each. If more than 1,000 match, narrow it; the action would refuse the run. If fewer than 5 match, offer to widen it.
@@ -50,11 +52,14 @@ Run commonroom_list_objects with the final filter and `"recordCount"` in propert
 | Goal | Action | Sends messages? |
 |------|--------|-----------------|
 | Sequence, cadence or flow (Outreach, Salesloft, HubSpot, Gong, Apollo, Groove, Nooks, Smartlead, Zoom Engage) | enroll_in_sequence | Yes, now and on the sequence's schedule |
+| HubSpot workflow | enroll_in_sequence | Runs the workflow's own automation (property updates, tasks, emails); describe it as that, not as an email send |
+| Salesloft AI email task (a RoomieAI email the owner reviews and sends from Salesloft) | enroll_in_sequence | No; the rep sends it |
 | Salesforce campaign | enroll_in_sequence | Can start the customer's own automation |
 | Dialer call list | add_to_call_list | No |
 | Create or update in the CRM | export_to_crm | No; overwrites fields on existing records |
+| Add people to Outreach as prospects, without a sequence | export_to_crm | No |
 
-With commonroom_list_action_destinations for that action: `kind: provider` lists connected providers (for a CRM export, the provider ID is the destination); `kind: destination` lists that provider's sequences, campaigns or call lists; `kind: sender` lists who can send. Enrollment in Apollo, HubSpot, Groove, Nooks, Outreach, Salesloft or Gong needs a sender; Zoom Engage sends as the seller by default; a Salesloft CRM export needs the Salesloft user who will own the people. For Gong, HubSpot, Outreach and Zoom Engage, pass the sender when listing destinations so personal flows and sequences show up.
+With commonroom_list_action_destinations for that action: `kind: provider` lists connected providers (for a CRM export, the provider ID is the destination); `kind: destination` lists that provider's sequences, campaigns or call lists; `kind: sender` lists who can send. Enrollment in Apollo, HubSpot, Groove, Nooks, Outreach, Salesloft or Gong needs a sender; Zoom Engage sends as the seller by default; a Salesloft AI email task needs the Salesloft user whose queue gets it; HubSpot workflows take no sender; export_to_crm to Salesloft or Outreach needs the Salesloft user or Outreach mailbox who will own the people. For Gong, HubSpot, Outreach and Zoom Engage, pass the sender when listing destinations so personal flows and sequences show up.
 
 Recommend one destination and say why. If the action category isn't allowed, stop: a workspace admin can allow it under Settings > OAuth clients > Allowed actions.
 
@@ -62,9 +67,11 @@ Recommend one destination and say why. If the action category isn't allowed, sto
 
 If the destination uses RoomieAI prompts, offer to review messages first with commonroom_get_message_drafts, 10 contacts per call until every named contact is covered, and apply the seller's edits. Edits are saved on the contact and reused in later enrollments. Filter runs can't carry edits; RoomieAI writes messages at send time for contacts without a saved edit. Say so.
 
+For a Salesloft AI email task, drafts are a preview only: omit messages from the run, and tell the seller to edit the email in Salesloft before sending.
+
 ## Step 6: Confirm and Run
 
-Never run without the seller's approval. One approval covers the audience (or count and filter), action, destination, sender and any edited messages, and says what can't be undone: enrollment sends real outreach now and on the sequence's schedule, a CRM export overwrites fields on existing records, and edited RoomieAI messages stay on the contact for later enrollments:
+Never run without the seller's approval. One approval covers the audience (or count and filter), action, destination, sender and any edited messages, and says what can't be undone for that destination: a sequence, cadence or flow sends real outreach now and on its schedule, a HubSpot workflow runs its own automation, a Salesloft AI email task queues an email for the rep to review and send, a CRM export overwrites fields on existing records, and edited RoomieAI messages stay on the contact for later enrollments:
 
 > "Enroll 214 contacts in **Pricing Intent — Q4** (Outreach), sending from jane@acme.com. This sends real emails on the sequence's schedule. Go ahead?"
 
