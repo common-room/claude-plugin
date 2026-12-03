@@ -71,7 +71,7 @@ For a Salesloft AI email task, drafts are a preview only: omit messages from the
 
 ## Step 6: Confirm and Run
 
-Never run without the seller's approval. One approval covers the audience (or count and filter), action, destination, sender and any edited messages, and says what can't be undone for that destination: a sequence, cadence or flow sends real outreach now and on its schedule, a HubSpot workflow runs its own automation, a Salesloft AI email task queues an email for the rep to review and send, a CRM export overwrites fields on existing records, and edited RoomieAI messages stay on the contact for later enrollments:
+Never run without the seller's approval. One approval covers the audience (or count and filter), action, destination, sender and any edited messages, and says what can't be undone for that destination: a sequence, cadence or flow sends real outreach now and on its schedule, a HubSpot workflow runs its own automation and can send emails on its own, a Salesloft AI email task queues an email for the rep to review and send, a CRM export overwrites fields on existing records, edited RoomieAI messages stay on the contact for later enrollments, and RoomieAI writes any message without a saved edit at send time:
 
 > "Enroll 214 contacts in **Pricing Intent — Q4** (Outreach), sending from jane@acme.com. This sends real emails on the sequence's schedule. Go ahead?"
 
