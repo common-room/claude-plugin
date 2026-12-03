@@ -1,0 +1,21 @@
+README.md
+  s_ca91ef10a17f3d::t_414213e7d81372 11,13
+skills/contact-actions/SKILL.md
+  s_ca91ef10a17f3d::t_721a04726fd979 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "4415ba68f923c9e271d3625bfe56491d8ced2bae",
+  "prompts": {},
+  "sessions": {
+    "s_ca91ef10a17f3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e15d35a-2b30-41cd-b2d4-911fad5eb22d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kirill <kirill@commonroom.io>"
+    }
+  }
+}
