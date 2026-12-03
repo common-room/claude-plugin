@@ -8,6 +8,8 @@ This plugin connects Claude to Common Room's MCP server and equips it with ten s
 
 ## Contact Data and Opt-Out
 
+Contact data comes from the tools your workspace connects to Common Room (CRM, product, community, website) and from Common Room's enrichment and Prospector data. Common Room processes data from your connected tools on your company's behalf, under its agreement with your company. The basis for enrichment and Prospector data is Common Room's legitimate interests in providing business contact data, whether it comes from licensed vendor datasets or publicly available sources. See the [Privacy Notice](https://www.commonroom.io/privacy-policy/).
+
 Common Room aggregates data from multiple third-party data vendors and publicly available sources. These vendors provide commercially licensed datasets covering professional contact information.
 
 Individuals whose data appears in Common Room's enrichment database have the right to request deletion from Common Room's enrichment database under applicable privacy laws. Individuals can submit a request to opt out of the sale of their data through this [Zoom Common Room data subject rights request form](https://zoom.us/dsar-form). In California, individuals can use the state's [Delete Request and Opt-Out Platform (DROP)](https://privacy.ca.gov/drop/) to submit a single deletion request that covers all registered companies, including Common Room.
